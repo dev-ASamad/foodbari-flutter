@@ -152,7 +152,7 @@ class _NewOrderState extends State<NewOrder> {
             ]),
       ),
 
-      bottomNavigationBar: AppBottomNavigation(),
+      bottomNavigationBar: AppBottomNavigation(selectedIndex: 0),
     );
   }
 }

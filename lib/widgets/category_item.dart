@@ -51,7 +51,7 @@ class _CategoryItemState extends State<CategoryItem> {
               widget.two=Colors.white;
               widget.three=Colors.red;
             });
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> Cooking()));
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> Cooking(isHome: true)));
           },child:Container(height: widget.height*0.05,color: widget.three,child:Center(child:Text("Cooking(07")),
           ))],
       ),

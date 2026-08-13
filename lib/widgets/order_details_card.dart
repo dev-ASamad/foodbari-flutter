@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodbari/data/dummy_data.dart';
 
 class OrderDetailsCard extends StatefulWidget {
   int index;

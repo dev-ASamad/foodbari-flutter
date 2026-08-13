@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodbari/screens/home.dart';
 import 'package:foodbari/widgets/order_details_card.dart';
 
 class OrderDetails extends StatefulWidget {
@@ -182,37 +183,78 @@ class _OrderDetailsState extends State<OrderDetails> {
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           Expanded(
-                            child: Center(
-                              child: GestureDetector(
-                                onTap:(){
-                                  Navigator.pop(context);
-                                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: Colors.black87,
-                                    borderRadius: BorderRadius.circular(3),
-                                  ),
-                                  child: Text("Now",style: TextStyle(color: Colors.white),),
+                            child: GestureDetector(
+                              onTap:(){
+                                Navigator.pop(context);
+                                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.black87,
+                                  borderRadius: BorderRadius.circular(3),
                                 ),
+                                child: Center(child: Text("No",style: TextStyle(color: Colors.white),)),
                               ),
                             ),
                           ),
 
+                          SizedBox(width: width*0.01,),
+
                           Expanded(
-                            child: Center(
-                              child: GestureDetector(
-                                onTap:(){
-                                  Navigator.pop(context);
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: Colors.redAccent,
-                                    borderRadius: BorderRadius.circular(3),
-                                  ),
-                                  child: Text("Yes",style: TextStyle(color: Colors.white),),
+                            child: GestureDetector(
+                              onTap:(){
+                                showDialog(context: context, builder: (context){
+                                  return AlertDialog(
+                                    backgroundColor: Colors.white,
+                                   content: Column(
+                                     children: [
+                                      Image.asset("assets/images/logos/successful.jpg"),
+                                       Text("Order Successfully Delivered",style: TextStyle(fontSize: 25,color: Colors.black,fontWeight: FontWeight.bold),),
+                                       SizedBox(height: 8,),
+                                       Container(
+                                         padding: EdgeInsets.all(12),
+                                         decoration: BoxDecoration(
+                                           color: Color(0xFFFFBABA),
+                                           borderRadius: BorderRadius.circular(3)
+                                         ),
+                                         child: Text("Invoice: GR-44234",style: TextStyle(color: Colors.redAccent,fontWeight: FontWeight.bold),),
+                                       ),
+                                       SizedBox(height: 8,),
+                                     ],
+                                   ),
+
+                                    actions: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: GestureDetector(
+                                              onTap: (){
+                                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+                                              },
+                                              child: Container(
+                                                margin:EdgeInsets.all(10),
+                                                padding: EdgeInsets.all(10),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.redAccent,
+                                                  borderRadius: BorderRadius.circular(3),
+                                                ),
+                                                child: Center(child: Text("Back to Home",style: TextStyle(color: Colors.white),)),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  );
+                                });
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.redAccent,
+                                  borderRadius: BorderRadius.circular(3),
                                 ),
+                                child: Center(child: Text("Yes",style: TextStyle(color: Colors.white),)),
                               ),
                             ),
                           )

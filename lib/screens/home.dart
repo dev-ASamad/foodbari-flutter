@@ -152,7 +152,7 @@ Transform.translate(offset: Offset(0,height*0.18),
 ]),
       ),
 
-    bottomNavigationBar: AppBottomNavigation(),
+    bottomNavigationBar: AppBottomNavigation(selectedIndex: 0),
     );
   }
 }

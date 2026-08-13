@@ -12,6 +12,7 @@ class Splash extends StatefulWidget {
 
 class _SplashState extends State<Splash> {
 
+
   void wait() async{
     await Future.delayed(Duration(seconds: 3));
 

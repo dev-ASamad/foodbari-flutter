@@ -6,7 +6,8 @@ import 'package:foodbari/widgets/product_card.dart';
 import '../data/dummy_data.dart';
 
 class Cooking extends StatefulWidget {
-  const Cooking({super.key});
+  bool isHome;
+  Cooking({super.key,required this.isHome});
 
   @override
   State<Cooking> createState() => _CookingState();
@@ -15,11 +16,31 @@ class Cooking extends StatefulWidget {
 class _CookingState extends State<Cooking> {
   bool value=true;
   bool val=false;
+  late int selectedIndex;
+
+  double? cardOffset;
+
+  @override
+  void initState() {
+    if(widget.isHome){
+      selectedIndex=0;
+    }
+    else{
+      selectedIndex=2;
+    }
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final height=MediaQuery.sizeOf(context).height;
     final width=MediaQuery.sizeOf(context).width;
+
+    widget.isHome ?
+    cardOffset=height * 0.25 : cardOffset=height * 0.17;
+
+
     return Scaffold(
       body: Container(
         padding: EdgeInsets.all(8),
@@ -120,16 +141,18 @@ class _CookingState extends State<Cooking> {
                   ]),
 
 
+              widget.isHome ?
               Transform.translate(offset: Offset(0,height*0.18),
                 child: CategoryItem(one: Colors.white, two: Colors.white, three: Colors.red, height: height, width: width),
-              ),
+              ) : SizedBox(),
+
 
               data ?
               Column(
                 children: [
                   Expanded(
                     child: Transform.translate(
-                      offset: Offset(0, height * 0.25),
+                      offset: Offset(0, cardOffset!),
                       child: ListView.builder(
                         itemCount: 8,
                         itemBuilder: (context, index) {
@@ -152,7 +175,7 @@ class _CookingState extends State<Cooking> {
             ]),
       ),
 
-      bottomNavigationBar: AppBottomNavigation(),
+      bottomNavigationBar: AppBottomNavigation(selectedIndex: selectedIndex),
     );
   }
 }

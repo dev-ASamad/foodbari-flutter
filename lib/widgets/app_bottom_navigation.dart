@@ -1,25 +1,54 @@
 import 'package:flutter/material.dart';
+import 'package:foodbari/screens/cooking.dart';
 
-class AppBottomNavigation extends StatelessWidget {
- AppBottomNavigation({super.key});
- int selectedIndex=0;
+import '../screens/home.dart';
+
+class AppBottomNavigation extends StatefulWidget {
+  int selectedIndex;
+  AppBottomNavigation({super.key,required this.selectedIndex});
+
+  @override
+  State<AppBottomNavigation> createState() => _AppBottomNavigationState();
+}
+
+class _AppBottomNavigationState extends State<AppBottomNavigation> {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
 
-      currentIndex: selectedIndex,
+      currentIndex: widget.selectedIndex,
 
       onTap: (index){
-        selectedIndex=index;
+
+        setState(() {
+          widget.selectedIndex=index;
+        });
+
+        if(index==0){
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+        }
+
+        if(index==1){
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+        }
+
+        if(index==2){
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Cooking(isHome: false)));
+        }
+
+        if(index==3){
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+        }
       },
 
       backgroundColor: Colors.white,
       selectedItemColor: Colors.red,
       unselectedItemColor: Colors.grey,
 
+
       items:[
         BottomNavigationBarItem(icon: Icon(Icons.home),
-        label: "Home"),
+            label: "Home"),
 
         BottomNavigationBarItem(icon: Icon(Icons.mail),
             label: "Message"),
@@ -33,3 +62,4 @@ class AppBottomNavigation extends StatelessWidget {
     );
   }
 }
+
