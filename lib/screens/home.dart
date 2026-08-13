@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:foodbari/widgets/app_bottom_navigation.dart';
+import 'package:foodbari/widgets/category_item.dart';
+import 'package:foodbari/widgets/product_card.dart';
 
 import '../data/dummy_data.dart';
 
@@ -12,7 +15,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   bool value=true;
   bool val=false;
-  Color one=Colors.red,two=Colors.white,three=Colors.white;
+
   @override
   Widget build(BuildContext context) {
     final height=MediaQuery.sizeOf(context).height;
@@ -23,8 +26,7 @@ class _HomeState extends State<Home> {
           height: double.infinity,
           width: double.infinity,
       color: Colors.white,
-      child: Column(
-        children:[ Stack(
+      child: Stack(
           children:[
 
                 Transform.translate(
@@ -112,53 +114,45 @@ class _HomeState extends State<Home> {
                     decoration: BoxDecoration(
                       color: Colors.red
                     ),
-                    child: Icon(Icons.filter_list_alt,color: Colors.white,)),
+                    child: Icon(Icons.tune,color: Colors.white,)),
                 )
               ]),
               ]),
-            ]),
 
-Transform.translate(offset: Offset(0,-height*0.18), child: Container(
-  decoration: BoxDecoration(
-    border: Border.all(width: 0.1,color: Colors.black),
-  ),
-  height: height*0.05,
-  child: Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      GestureDetector(onTap:(){
-        setState(() {
-          one=Colors.red;
-          two=Colors.white;
-          three=Colors.white;
-        });
-      },child: Container(height: height*0.05,color:one,child: Center(child: Text("Active(12)")))),
 
-      GestureDetector(onTap:(){
-        setState(() {
-          one=Colors.white;
-          two=Colors.red;
-          three=Colors.white;
-        });
-      },child: Container(height: height*0.05,color: two,child: Center(child: Text("New Order(03)"))),),
-
-      GestureDetector(onTap:(){
-    setState(() {
-    one=Colors.white;
-    two=Colors.white;
-    three=Colors.red;
-    });
-    },child:Container(height: height*0.05,color: three,child:Center(child:Text("Cooking(07")),
-    ))],
-  ),
-)
+Transform.translate(offset: Offset(0,height*0.18),
+    child: CategoryItem(one: Colors.red, two: Colors.white, three: Colors.white, height: height, width: width),
 ),
           data ?
-
-              ListView.builder(itemBuilder: (context,index){
-              return Text("fjfdsk");} )
-                      : Image.asset("assets/images/logos/empty_cart.png"),
+              Column(
+                children: [
+                  Expanded(
+                    child: Transform.translate(
+                      offset: Offset(0, height * 0.25),
+                      child: ListView.builder(
+                        itemCount: 8,
+                        itemBuilder: (context, index) {
+                          return ProductCard(isTwoButtons: true, button1: "Details",
+                            button2: "Distance",);
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              )
+              : Column(
+                children: [
+                  Image.asset("assets/images/logos/empty_cart.png",height: height*0.4,width: width*0.4,),
+                  Text("No Order Yet!",style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 25
+                  ),)
+                ],
+              ),
 ]),
-      ));
+      ),
+
+    bottomNavigationBar: AppBottomNavigation(),
+    );
   }
 }
