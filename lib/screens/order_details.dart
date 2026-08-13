@@ -168,6 +168,7 @@ class _OrderDetailsState extends State<OrderDetails> {
                         Text("Do You Collect Money?",style: TextStyle(fontWeight: FontWeight.bold),),
 
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.attach_money,color: Colors.red,),
                             Text("900.00",style: TextStyle(fontWeight: FontWeight.bold,color: Colors.red))
@@ -175,34 +176,49 @@ class _OrderDetailsState extends State<OrderDetails> {
                         ),
                       ],
                     ),
-                    actions: [
-                      GestureDetector(
-                        onTap:(){
-                    Navigator.pop(context);
-                  },
-                        child: Container(
-                          padding: EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.black87,
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                          child: Text("Now",style: TextStyle(color: Colors.white),),
-                        ),
-                      ),
 
-                      GestureDetector(
-                        onTap:(){
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.black87,
-                            borderRadius: BorderRadius.circular(3),
+                    actions: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Expanded(
+                            child: Center(
+                              child: GestureDetector(
+                                onTap:(){
+                                  Navigator.pop(context);
+                                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black87,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  child: Text("Now",style: TextStyle(color: Colors.white),),
+                                ),
+                              ),
+                            ),
                           ),
-                          child: Text("Yes",style: TextStyle(color: Colors.redAccent),),
-                        ),
-                      )
+
+                          Expanded(
+                            child: Center(
+                              child: GestureDetector(
+                                onTap:(){
+                                  Navigator.pop(context);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.redAccent,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  child: Text("Yes",style: TextStyle(color: Colors.white),),
+                                ),
+                              ),
+                            ),
+                          )
+
+                        ],
+                      ),
                     ],
                   );
                 });
