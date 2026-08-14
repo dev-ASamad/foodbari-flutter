@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:foodbari/screens/login.dart';
+import 'package:foodbari/screens/profile_edit.dart';
 import 'package:foodbari/screens/terms_and_conditions.dart';
 import 'package:foodbari/widgets/app_bottom_navigation.dart';
 
 import '../theme/app_constants.dart';
+import 'about_app.dart';
+import 'contact_us.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -66,10 +70,15 @@ class _ProfileState extends State<Profile> {
 
               Text("Abdul Samad",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
               SizedBox(width: 3,),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(145),
-                child: Image.asset("assets/images/peoples/pic3.PNG",fit: BoxFit.cover,height:height*0.1,
-                  width: width*0.14,),
+              GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfileEdit()));
+                },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(145),
+                  child: Image.asset("assets/images/peoples/pic3.PNG",fit: BoxFit.cover,height:height*0.1,
+                    width: width*0.14,),
+                ),
               ),
             ],
           ),
@@ -231,32 +240,105 @@ class _ProfileState extends State<Profile> {
 
                 SizedBox(height: height*0.02,),
 
-                Row(
-                  children: [
-                    Icon(Icons.support_agent,color: Colors.red,),
-                    SizedBox(width: width*0.03,),
-                    Text("Contact Us",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
-                  ],
+                GestureDetector(
+                  onTap: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>ContactUs()));
+                  },child:  Row(
+                    children: [
+                      Icon(Icons.support_agent,color: Colors.red,),
+                      SizedBox(width: width*0.03,),
+                      Text("Contact Us",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
+                    ],
+                  ),
                 ),
 
                 SizedBox(height: height*0.02,),
 
-                Row(
-                  children: [
-                    Icon(Icons.info,color: Colors.red,),
-                    SizedBox(width: width*0.03,),
-                    Text("App Info",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
-                  ],
+                GestureDetector(
+                  onTap: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>AboutApp()));
+                  },
+                  child: Row(
+                    children: [
+                      Icon(Icons.info,color: Colors.red,),
+                      SizedBox(width: width*0.03,),
+                      Text("App Info",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
+                    ],
+                  ),
                 ),
 
                 SizedBox(height: height*0.02,),
 
-                Row(
-                  children: [
-                    Icon(Icons.logout,color: Colors.red,),
-                    SizedBox(width: width*0.03,),
-                    Text("Sign Out",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
-                  ],
+                GestureDetector(
+                  onTap: (){
+
+
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+
+
+                          children: [
+                            
+                            Icon(Icons.logout,color: Colors.redAccent,size: width*0.3,),
+                            
+                            Text("Are you sure You want to Sign Out",style: TextStyle(fontWeight: FontWeight.bold),),
+
+                          ],
+                        ),
+
+                        actions: [
+                        Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                    Expanded(
+                    child: GestureDetector(
+                    onTap:(){
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                    padding: EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                    color: Colors.black87,
+                    borderRadius: BorderRadius.circular(3),
+                    ),
+                    child: Center(child: Text("Not Now",style: TextStyle(color: Colors.white),)),
+                    ),
+                    ),
+                    ),
+
+                    SizedBox(width: width*0.01,),
+
+                          Expanded(
+                            child: GestureDetector(
+                              onTap:(){
+                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Login()));
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: Colors.redAccent,
+                                  borderRadius: BorderRadius.circular(3),
+                                ),
+                                child: Center(child: Text("Yes",style: TextStyle(color: Colors.white),)),
+                              ),
+                            ),
+                          ),
+
+
+                        ])]
+                    );}
+                        );},
+                child: Row(
+                    children: [
+                      Icon(Icons.logout,color: Colors.red,),
+                      SizedBox(width: width*0.03,),
+                      Text("Sign Out",style: TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),)
+                    ],
+                  ),
                 ),
 
               ],
