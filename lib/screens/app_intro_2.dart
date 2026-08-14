@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_intro_3.dart';
 import 'login.dart';
 
 
@@ -66,8 +67,42 @@ class _AppIntro2State extends State<AppIntro2> {
                         ),),),),),
               ),
 
-            Center(child: TextButton(onPressed: (){Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) => Login()));} ,child: Text("Not Now",style: TextStyle(color:Colors.black,decoration: TextDecoration.underline,),))),
+            SizedBox(height: 16,),
 
+            Center(child: TextButton(onPressed: (){Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) => AppIntro3()));} ,child: Text("Not Now",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,color:Colors.black87,decoration: TextDecoration.underline,),))),
+
+        Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(26),
+            child: Container(
+              color: Colors.grey,
+              height: 9,
+              width: 10,
+            ),
+          ),
+
+          SizedBox(width: 3,),
+
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(26),
+            child: Container(
+              color: Colors.red,
+              height: 9,
+              width: 10,
+            ),
+          ),
+
+          SizedBox(width: 3,),
+
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(26),
+            child: Container(
+              color: Colors.grey,
+              height: 9,
+              width: 10,
+            ),
+          ),
+          ])
 
           ],
         ),
