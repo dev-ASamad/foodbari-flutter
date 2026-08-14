@@ -5,6 +5,7 @@ import 'package:foodbari/widgets/input_field.dart';
 import '../theme/app_constants.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'forget_password.dart';
 import 'home.dart';
 
 class Login extends StatefulWidget {
@@ -105,7 +106,9 @@ class _LoginState extends State<Login> {
 
                   Expanded(child: Text("I consent to the privacy policy",style: TextStyle(color: Colors.grey),)),
 
-                  TextButton(onPressed: (){}, child: Text("Forgot Password",style: TextStyle(color: Colors.red,))),
+                  TextButton(onPressed: (){
+                    Navigator.push(context,MaterialPageRoute(builder: (context)=>ForgetPassword()));
+                  }, child: Text("Forgot Password",style: TextStyle(color: Colors.red,))),
                 ],
               ),
 
@@ -145,7 +148,7 @@ class _LoginState extends State<Login> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(3)
                   ),
-                  child: Center(child: FaIcon(FontAwesomeIcons.google)),
+                  child: Center(child: FaIcon(FontAwesomeIcons.google,color: Colors.redAccent,)),
                 ),
 
               SizedBox(width: 8,),
@@ -157,7 +160,7 @@ class _LoginState extends State<Login> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(3)
                 ),
-                child: Center(child: Icon(Icons.facebook)),
+                child: Center(child: Icon(Icons.facebook,color: Colors.blueAccent,)),
               ),
 
                     SizedBox(width: 8,),
@@ -169,7 +172,7 @@ class _LoginState extends State<Login> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(3)
                 ),
-                child: Center(child: FaIcon(FontAwesomeIcons.linkedin)),
+                child: Center(child: FaIcon(FontAwesomeIcons.linkedin,color: Colors.blueAccent,)),
               )
               ],),
 
