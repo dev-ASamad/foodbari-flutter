@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodbari/screens/cooking.dart';
+import 'package:foodbari/screens/message.dart';
+import 'package:foodbari/screens/profile.dart';
 
 import '../screens/home.dart';
 
@@ -29,7 +31,7 @@ class _AppBottomNavigationState extends State<AppBottomNavigation> {
         }
 
         if(index==1){
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Message()));
         }
 
         if(index==2){
@@ -37,7 +39,7 @@ class _AppBottomNavigationState extends State<AppBottomNavigation> {
         }
 
         if(index==3){
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Profile()));
         }
       },
 
