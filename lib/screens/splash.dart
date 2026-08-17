@@ -14,7 +14,7 @@ class _SplashState extends State<Splash> {
 
 
   void wait() async{
-    await Future.delayed(Duration(seconds: 3));
+    await Future.delayed(Duration(seconds: 5));
 
     if(mounted){
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => AppIntro1()));
