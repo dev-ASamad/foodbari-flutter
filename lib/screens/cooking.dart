@@ -72,9 +72,7 @@ class _CookingState extends State<Cooking> {
 
                         Icon(Icons.my_location,color: Colors.white,),
                         Text("Select Location",style: TextStyle(color: Colors.white),),
-                        Icon(Icons.keyboard_arrow_down_outlined,color: Colors.white,),
-
-                        SizedBox(width: width*0.25,),
+                        Expanded(child: Icon(Icons.keyboard_arrow_down_outlined,color: Colors.grey,)),
 
                         ClipRRect(
                           borderRadius: BorderRadiusGeometry.circular(25)
