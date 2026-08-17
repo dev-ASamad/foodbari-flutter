@@ -50,10 +50,10 @@ class _HomeState extends State<Home> {
                 SizedBox(width: width*0.07,),
 
                 Icon(Icons.my_location,color: Colors.white,),
-                Text("Select Location",style: TextStyle(color: Colors.white),),
-                Icon(Icons.keyboard_arrow_down_outlined,color: Colors.white,),
+                Text("Select Location",style: TextStyle(color: Colors.grey),),
+                Expanded(child: Icon(Icons.keyboard_arrow_down_outlined,color: Colors.grey,)),
 
-                SizedBox(width: width*0.25,),
+
 
                 ClipRRect(
                   borderRadius: BorderRadiusGeometry.circular(25)
@@ -65,7 +65,7 @@ class _HomeState extends State<Home> {
                         Text("Online",style: TextStyle(
                           color: Colors.white
                         ),),
-                  Switch(activeTrackColor: Colors.red,value: value, onChanged: (val){
+                  Switch(activeTrackColor: Colors.red,value: value,onChanged: (val){
                     setState(() {
                       value=val;
                     });
