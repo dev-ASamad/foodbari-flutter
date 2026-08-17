@@ -64,7 +64,7 @@ class _ChatState extends State<Chat> {
         ),title: Text("Chat",style: TextStyle(fontWeight: FontWeight.bold),),),
 
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(20,0,20,20),
+        padding: const EdgeInsets.fromLTRB(20,0,20,60),
         child: Column(
           children: [
 
