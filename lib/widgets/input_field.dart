@@ -9,8 +9,10 @@ class InputField extends StatefulWidget {
   TextEditingController con;
   bool hide;
 
+  String? Function(String?) vali;
 
-  InputField({super.key, required this.name, required this.hint, required this.con, this.hide=false, });
+
+  InputField({super.key, required this.name, required this.hint, required this.con, this.hide=false, required this.vali});
 
   @override
   State<InputField> createState() => _InputFieldState();
@@ -37,6 +39,7 @@ class _InputFieldState extends State<InputField> {
         fillColor: Color(0xFFFFF5F5),
       ),
       controller: widget.con,
+      validator: widget.vali,
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }
