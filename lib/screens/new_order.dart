@@ -51,9 +51,8 @@ class _NewOrderState extends State<NewOrder> {
 
                         Icon(Icons.my_location,color: Colors.white,),
                         Text("Select Location",style: TextStyle(color: Colors.white),),
-                        Icon(Icons.keyboard_arrow_down_outlined,color: Colors.white,),
+                        Expanded(child: Icon(Icons.keyboard_arrow_down_outlined,color: Colors.grey,)),
 
-                        SizedBox(width: width*0.25,),
 
                         ClipRRect(
                           borderRadius: BorderRadiusGeometry.circular(25)
