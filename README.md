@@ -1,17 +1,66 @@
-# foodbari
+# FoodBari 🍔
 
-A Flutter food delivery UI project developed during Weeks 2–3 of my Owasoft Technologies Pvt Ltd internship, inspired by modern food delivery applications and focused on reusable widgets, responsive layouts, navigation, and basic state management with setState.
+FoodBari is a Flutter-based food delivery application designed with a clean, simple, and user-friendly interface. The app provides screens and UI components for food ordering, order management, messaging, profile management, and other common food delivery features.
 
-## Getting Started
+## 📱 Features
 
-This project is a starting point for a Flutter application.
+- 🔐 Login screen
+- 📝 Sign-Up screen
+- 🔑 Forgot Password screen
+- 🔄 Update Password screen
+- 🏠 Home screen
+- 📦 New Order screen
+- 🍳 Cooking / Active Orders screen
+- 📋 Order Details screen
+- 💬 Message screen
+- 💭 Chat screen
+- 👤 Profile screen
+- ✏️ Profile Edit screen
+- 📜 Terms & Conditions
+- 🔒 Privacy Policy
+- ℹ️ About App
+- 📞 Contact Us
+- 🧭 Bottom Navigation
+- 🔔 Notification UI
+- 📍 Location selection UI
+- 🛒 Product and category components
+- 💬 Dialogs and confirmation dialogs
+- 📱 Responsive Flutter UI
+- 🧩 Reusable custom widgets
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Technologies Used
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Flutter**
+- **Dart**
+- **Material Design**
+- **Git**
+- **GitHub**
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📂 Project Structure
+
+```text
+foodbari/
+├── android/
+│
+├── assets/
+│   └── images/
+│       ├── backgrounds/
+│       ├── logos/
+│       └── peoples/
+│
+├── ios/
+│
+├── lib/
+│   ├── data/
+│   ├── models/
+│   ├── screens/
+│   ├── theme/
+│   ├── widgets/
+│   └── main.dart
+│
+├── test/
+├── web/
+│
+├── .gitignore
+├── pubspec.yaml
+└── README.md
