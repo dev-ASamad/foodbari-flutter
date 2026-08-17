@@ -62,7 +62,7 @@ class _OrderDetailsState extends State<OrderDetails> {
       ),
 
       bottomSheet: Container(
-        padding: EdgeInsets.fromLTRB(16,0,16,16),
+        padding: EdgeInsets.fromLTRB(16,0,16,60),
         margin: EdgeInsets.fromLTRB(14,0,14,0),
         width: double.infinity,
         decoration: BoxDecoration(
@@ -77,7 +77,7 @@ class _OrderDetailsState extends State<OrderDetails> {
           children: [
 
             GestureDetector(
-              onVerticalDragUpdate: (details){
+              onTap: (){
                 setState(() {
                   isClickedButton=!isClickedButton;
                 });
