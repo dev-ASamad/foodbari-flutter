@@ -162,9 +162,8 @@ class _OrderDetailsState extends State<OrderDetails> {
                     content: Column(
                       mainAxisSize: MainAxisSize.min,
 
-
                       children: [
-                        Image.asset("assets/images/logos/currency_exchange.png",fit: BoxFit.cover,width: width*0.40,height: height*0.40,),
+                        Image.asset("assets/images/logos/currency_exchange.png",width: width*0.40,height: height*0.40,),
 
                         Text("Do You Collect Money?",style: TextStyle(fontWeight: FontWeight.bold),),
 
@@ -207,6 +206,7 @@ class _OrderDetailsState extends State<OrderDetails> {
                                   return AlertDialog(
                                     backgroundColor: Colors.white,
                                    content: Column(
+                                     mainAxisSize: MainAxisSize.min,
                                      children: [
                                       Image.asset("assets/images/logos/successful.jpg"),
                                        Text("Order Successfully Delivered",style: TextStyle(fontSize: 25,color: Colors.black,fontWeight: FontWeight.bold),),

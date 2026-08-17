@@ -203,13 +203,18 @@ class _LoginState extends State<Login> {
           
                 SizedBox(height: 8,),
           
-                Center(
-                  child: Text("Continue as Guest",style: TextStyle(
-                    color: Colors.blueAccent,
-                    decoration: TextDecoration.underline,
-                    fontWeight: FontWeight.bold
-          
-                  ),),
+                InkWell(
+                  onTap: (){
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Home()));
+                  },
+                  child: Center(
+                    child: Text("Continue as Guest",style: TextStyle(
+                      color: Colors.blueAccent,
+                      decoration: TextDecoration.underline,
+                      fontWeight: FontWeight.bold
+
+                    ),),
+                  ),
                 )
               ],
             ),

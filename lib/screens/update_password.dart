@@ -109,51 +109,54 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                               decoration: BoxDecoration(
                                 image: DecorationImage(image: AssetImage("assets/images/backgrounds/celebration.jpg",),fit: BoxFit.cover),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-              
-                                  Text("Password Updated",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
-                                  SizedBox(height: 16,),
-              
-                                  Center(
-                                    child: Container(
-                                      padding: EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(215),
-                                          color: Color(0xFFFFB3B3)
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+
+                                    Text("Password Updated",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),
+                                    SizedBox(height: 16,),
+
+                                    Center(
+                                      child: Container(
+                                        padding: EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(215),
+                                            color: Color(0xFFFFB3B3)
+                                        ),
+
+                                        child: Icon(Icons.done,color: Colors.green,size: width*0.5,),
+
                                       ),
-              
-                                      child: Icon(Icons.done,color: Colors.green,size: width*0.5,),
-              
                                     ),
-                                  ),
-              
-                                  SizedBox(height: 20,),
-                                  Center(child: Text("Thank You",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 40),)),
-                                  SizedBox(height: 12,),
-              
-                                  Center(child: Text("Your Password has been Updated",style: TextStyle(color:Colors.grey, fontWeight: FontWeight.bold,fontSize: 15),)),
-              
-                                  SizedBox(height: 16,),
-                                  GestureDetector(
-                                    onTap: (){
-                                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Login()));
-                                    },
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: Colors.red,
-                                      ),
-                                      height: 40,
-                                      width: width*0.97,
-                                      child: Center(
-                                        child: Text("Back to Login",style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 20
-                                        ),),),),
-                                  )
-                                ],
+
+                                    SizedBox(height: 20,),
+                                    Center(child: Text("Thank You",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 40),)),
+                                    SizedBox(height: 12,),
+
+                                    Center(child: Text("Your Password has been Updated",style: TextStyle(color:Colors.green, fontWeight: FontWeight.bold,fontSize: 15),)),
+
+                                    SizedBox(height: 16,),
+                                    GestureDetector(
+                                      onTap: (){
+                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>Login()));
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(5),
+                                          color: Colors.red,
+                                        ),
+                                        height: 40,
+                                        width: width*0.97,
+                                        child: Center(
+                                          child: Text("Back to Login",style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20
+                                          ),),),),
+                                    )
+                                  ],
+                                ),
                               ),
                             ),
                           );
