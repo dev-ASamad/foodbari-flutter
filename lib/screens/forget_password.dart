@@ -94,7 +94,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                             return AlertDialog(
                               backgroundColor: Colors.white,
                               content: Container(
-                                padding: EdgeInsets.all(10),
+                                padding: EdgeInsets.all(width*0.01),
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(45),
                                     gradient: LinearGradient(colors: [
@@ -107,31 +107,31 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                    
-                                    
+
+
                                         Center(
                                           child: Container(
-                                            padding: EdgeInsets.all(15),
+                                            padding: EdgeInsets.all(width*0.05),
                                             decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.circular(215),
                                                 color: Color(0xFFFFB3B3)
                                             ),
-                                    
+
                                             child: Icon(Icons.contact_mail_rounded,color: Colors.redAccent,size: width*0.2,),
-                                    
+
                                           ),
                                         ),
-                                    
+
                                         SizedBox(height: 20,),
                                         Center(child: Text("Verification Code",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 40),)),
                                         SizedBox(height: 12,),
-                                    
+
                                         Transform.translate(
                                           offset: Offset(0, height*0.07),
                                           child: Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                             children: [
-                                    
+
                                               Container(
                                                 decoration: BoxDecoration(
                                                     color: Color(0xFFFFB3B3),
@@ -145,7 +145,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                                 width: width*0.12,
                                                 child: Center(child: Text("${otpCon.text.trim()!="" ? otpCon.text[0] : ""}",style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),),
                                               ),
-                                    
+
                                               Container(
                                                 decoration: BoxDecoration(
                                                     color: Color(0xFFFFB3B3),
@@ -159,7 +159,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                                 width: width*0.12,
                                                 child: Center(child: Text("${otpCon.text.trim().length>=2 ? otpCon.text[1] : ""}",style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),),
                                               ),
-                                    
+
                                               Container(
                                                 decoration: BoxDecoration(
                                                     color: Color(0xFFFFB3B3),
@@ -173,7 +173,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                                 width: width*0.12,
                                                 child: Center(child: Text("${otpCon.text.trim().length>=3 ? otpCon.text[2] : ""}",style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),),
                                               ),
-                                    
+
                                               Container(
                                                 decoration: BoxDecoration(
                                                     color: Color(0xFFFFB3B3),
@@ -187,11 +187,11 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                                 width: width*0.12,
                                                 child: Center(child: Text("${otpCon.text.trim().length>=4 ? otpCon.text[3] : ""}",style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold),),),
                                               )
-                                    
+
                                             ],
                                           ),
                                         ),
-                                    
+
                                         TextFormField(
                                           validator: validateVerificationCode,
                                           controller: otpCon,
@@ -209,11 +209,11 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                             });
                                           },
                                         ),
-                                    
-                                        SizedBox(height: 16,),
+
+                                        SizedBox(height: height*0.05,),
                                         GestureDetector(
                                           onTap: (){
-                                    
+
                                             if (validateVerificationCode(otpCon.text) == null) {
                                               Navigator.pushReplacement(
                                                 context,
@@ -222,19 +222,17 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                                 ),
                                               );
                                             }                },
-                                          child: Flexible(
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(5),
-                                                color: Colors.red,
-                                              ),
-                                              height: 40,
-                                              child: Center(
-                                                child: Text("Continue",style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 20
-                                                ),),),),
-                                          ),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(5),
+                                              color: Colors.red,
+                                            ),
+                                            height: height*0.05,
+                                            child: Center(
+                                              child: Text("Continue",style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 20
+                                              ),),),),
                                         )
                                       ],
                                     ),
